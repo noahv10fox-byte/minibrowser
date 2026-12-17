@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minibrowser"
+version = "0.1.0"
+description = "A minimal browser engine: HTML, DOM, CSS, layout, and rendering."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ciberespai Team", email = "noahv10fox@gmail.com" }]
+keywords = ["browser", "html", "css", "dom", "rendering"]
+
+[project.optional-dependencies]
+png = ["Pillow>=9.0"]
+
+[project.scripts]
+minibrowser = "minibrowser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
